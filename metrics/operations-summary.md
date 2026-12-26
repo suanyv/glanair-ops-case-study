@@ -22,7 +22,7 @@
 | Units sold | 20 |
 | Sell-through rate | 100% |
 | Gross revenue | €780 |
-| Closed Won opportunities | 20 |
+| Closed Won opportunities in the rebuilt CRM | 15 (of 20 units sold) |
 | Closed Lost opportunities (no stock) | 5 |
 | Conversion rate (engaged buyers) | ~80% |
 | Sell-out date | 19 March 2026 |
@@ -40,8 +40,7 @@
 | Logistics/coordination cases | ~7 |
 | Post-sale follow-up cases | ~5 |
 | Customer Health Records created | 7 |
-| CSAT score (where captured) | 5.0 / 5.0 |
-| Positive feedback events | 7 |
+| Satisfaction scores recorded | 6 (five 5/5, one 3/5) |
 | Follow-up completion rate | 86% (6/7 health records) |
 
 ---

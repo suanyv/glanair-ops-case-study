@@ -112,16 +112,16 @@ Categories:
 ```
 GlanAir Home Solutions (Account)
     │
-    ├── Contact: Buyer A
+    ├── Contact: Aoife Murphy
     │     ├── Opportunity: Closed Won — 19/02/2026
     │     ├── Case: Allergens & Dust (pre-sale)
     │     └── Customer Health Record: CH-0004
     │
-    ├── Contact: Buyer B
+    ├── Contact: Darragh_92
     │     ├── Opportunity: Closed Won — 20/02/2026
     │     └── Case: Evening Collection (pre-sale)
     │
-    ├── Contact: Buyer C
+    ├── Contact: Buyer16
     │     ├── Opportunity: Closed Lost — 19/03/2026 (no stock)
     │     └── Case: Stock Check (post sell-out)
     │

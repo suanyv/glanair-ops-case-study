@@ -22,7 +22,7 @@
 
 ## Executive Summary
 
-GlanAir Home Solutions was a direct-to-consumer product pilot selling a single SKU — a HEPA dehumidifier — via online marketplace listing in Ireland. Over 32 days in February–March 2026, the operation processed **20 completed transactions**, handled **30+ customer enquiries**, resolved **15+ recurring support requests**, and achieved **5.0/5 customer satisfaction signals** across all documented interactions, under constrained inventory and without any dedicated tooling.
+GlanAir Home Solutions was a direct-to-consumer product pilot selling a single SKU — a HEPA dehumidifier — via online marketplace listing in Ireland. Over 32 days in February–March 2026, the operation processed **20 completed transactions**, handled **30+ customer enquiries**, resolved **15+ recurring support requests**, and received mostly 5-star feedback (**five of the six recorded scores were 5/5**), under constrained inventory and without any dedicated tooling.
 
 Every customer interaction was managed manually: inbound messages triaged by eye, responses drafted from memory, purchase coordination handled over WhatsApp, and satisfaction signals collected informally. The operation worked — but only because volume stayed low.
 
@@ -75,7 +75,7 @@ The reconstructed system maps the GlanAir operation onto a customer operations a
 ```
 Account
   └── Contacts (15 records)
-        └── Opportunities (20 records — Closed Won / Closed Lost)
+        └── Opportunities (20 records: 15 Closed Won, 5 Closed Lost)
         └── Cases (30+ records)
               └── Customer Health Records (7 records)
 
@@ -87,7 +87,7 @@ FAQ Knowledge Records (15 records)
 
 **Contacts** represent individual buyers — 15 records corresponding to buyers who engaged meaningfully. Each contact links to their purchase history, support cases, and health record. This is the unified view that was absent in the original operation.
 
-**Opportunities** track the commercial lifecycle of each enquiry. The 20 Closed Won records correspond to completed sales at €39 each. The 5 Closed Lost records correspond to buyers who were active in the pipeline when stock ran out on 19 March. A Lead-to-Opportunity automation triggers on new contact creation, advancing inbound enquiries through Needs Analysis before manual qualification.
+**Opportunities** track the commercial lifecycle of each enquiry. The pilot sold 20 units at €39 each. The rebuilt CRM holds 15 of those sales as Closed Won records. The 5 Closed Lost records correspond to buyers who were active in the pipeline when stock ran out on 19 March. A Lead-to-Opportunity automation triggers on new contact creation, advancing inbound enquiries through Needs Analysis before manual qualification.
 
 **Cases** are the primary support record. 30+ cases capture the full range of customer interactions: pre-sale product questions, collection coordination, post-sale follow-up, and stock availability checks. Cases carry subject, status, priority, and SLA due date fields that enable queue management and breach detection.
 
@@ -217,7 +217,7 @@ These flows encode operational decisions that were previously implicit. They are
 | Closed Lost (stock-out) | 5 qualified buyers |
 | Total customer interactions (cases) | 30+ |
 | Contacts (buyers engaged) | 15 |
-| Positive feedback events (CSAT signals) | 7 |
+| Satisfaction scores recorded | 6 (five 5/5, one 3/5) |
 | Informal response time target | < 30 minutes |
 | FAQ records catalogued | 15 |
 | Estimated FAQ-deflectable cases | ~15 (50% of pre-sale volume) |
@@ -270,8 +270,6 @@ The operational signals that matter in this system map directly to the metrics t
 | Post-sale follow-up completion rate | QBR completion rate |
 | Days since last customer contact | Account engagement recency |
 
-Datadog's core value proposition — making complex systems observable — applies equally to customer operations infrastructure. The same instinct that drives engineers to instrument their services drives CS operations teams to build dashboards that surface account risk before customers raise it themselves. Visibility is not a nice-to-have. It is the mechanism by which proactive support becomes possible.
-
 ### Proactive vs Reactive Support
 
 The original operation was entirely reactive. Every interaction was initiated by the customer. The reconstructed system creates three proactive touchpoints:
@@ -302,19 +300,32 @@ This is the structural difference between a support function and a customer succ
 
 This project was built to demonstrate one specific thing: that I understand how customer operations systems behave under load and how structured workflows improve customer outcomes.
 
-The skills demonstrated here map directly to a Customer Success Associate role at a company like Datadog:
+The skills demonstrated here map directly to a customer success role at an AI or SaaS company:
 
 **High-volume account management.** The ability to design a data model that gives every account a consistent, structured record — contacts, interactions, health status, open issues — is the foundation of managing a large book of business without losing signal on any account.
 
 **Retention awareness.** The Customer Health Model is a direct application of retention thinking. Identifying risk signals before customers disengage, creating systematic follow-up touchpoints, and tracking satisfaction at the account level are the operational mechanics of retention.
 
-**Proactive support.** The SLA monitor and post-sale follow-up automation demonstrate the operational difference between reacting to customer problems and detecting them in advance. At Datadog's scale, where customers are running critical production infrastructure, proactive communication is not optional.
+**Proactive support.** The SLA monitor and post-sale follow-up automation demonstrate the operational difference between reacting to customer problems and detecting them in advance. At scale, where customers rely on a product every day, proactive communication is not optional.
 
 **Operational coordination.** The five automation flows represent the kind of cross-functional coordination — between sales, support, and operations — that CS associates navigate daily. Knowing when to trigger a handoff, how to structure an escalation, and what information needs to move between systems is operational literacy.
 
 **Identifying usage and risk patterns.** The FAQ categorisation, the demand overflow analysis, and the health scoring logic are all exercises in pattern recognition from operational data. CS associates who can read their account data and surface risk trends to their team add disproportionate value beyond their individual book of business.
 
 **Customer advocacy under pressure.** Managing 5 Closed Lost buyers at sell-out — communicating transparently, maintaining relationship quality with accounts that couldn't be converted due to supply constraints, and documenting demand signals for future planning — is the kind of situation where customer advocacy either builds or destroys trust. The operational response matters as much as the commercial outcome.
+
+---
+
+## API Troubleshooting Fundamentals
+
+Demonstrating the ability to authenticate, query, and diagnose API failures using Postman against the GlanAir Salesforce org.
+
+- **OAuth 2.0 authentication** (Authorization Code with PKCE) — the same handshake used by Shopify, HubSpot, Stripe, and most B2B SaaS integrations
+- **Full CRUD cycle** — GET, POST, PATCH, DELETE against live case and contact data
+- **Error diagnosis** — deliberately broken requests reproducing 401, 400, and 404 failures with documented root causes and fixes
+- **Rate limit observability** — reading `Sforce-Limit-Info` headers to monitor API quota
+
+Full walkthrough with screenshots: [`https://github.com/suanyv/api-troubleshooting-fundamentals`](https://github.com/suanyv/api-troubleshooting-fundamentals)
 
 ---
 
@@ -343,15 +354,4 @@ The skills demonstrated here map directly to a Customer Success Associate role a
 
 ---
 
-*Built as a portfolio project to demonstrate customer operations systems thinking. All customer data is anonymised or fictionalised. The operational events described reflect a real product pilot; the CRM reconstruction was built subsequently as a learning exercise.*
-## API Troubleshooting Fundamentals
-
-Demonstrating the ability to authenticate, query, and diagnose API failures using Postman against the GlanAir Salesforce org.
-
-- **OAuth 2.0 authentication** (Authorization Code with PKCE) — the same handshake used by Shopify, HubSpot, Stripe, and most B2B SaaS integrations
-- **Full CRUD cycle** — GET, POST, PATCH, DELETE against live case and contact data
-- **Error diagnosis** — deliberately broken requests reproducing 401, 400, and 404 failures with documented root causes and fixes
-- **Rate limit observability** — reading `Sforce-Limit-Info` headers to monitor API quota
-
-Full walkthrough with screenshots: [`https://github.com/suanyv/api-troubleshooting-fundamentals`](https://github.com/suanyv/api-troubleshooting-fundamentals)
-
+*Built as a portfolio project to demonstrate customer operations systems thinking. Buyer names have been removed from the written documents. The operational events described reflect a real product pilot; the CRM reconstruction was built subsequently as a learning exercise.*

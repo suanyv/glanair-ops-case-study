@@ -354,4 +354,4 @@ Full walkthrough with screenshots: [`https://github.com/suanyv/api-troubleshooti
 
 ---
 
-*Built as a portfolio project to demonstrate customer operations systems thinking. Buyer names have been removed from the written documents. The operational events described reflect a real product pilot; the CRM reconstruction was built subsequently as a learning exercise.*
+*Built as a portfolio project to demonstrate customer operations systems thinking. All customer data is anonymised or fictionalised. The operational events described reflect a real product pilot; the CRM reconstruction was built subsequently as a learning exercise.*

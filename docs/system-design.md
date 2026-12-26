@@ -37,7 +37,7 @@ Key fields used:
 
 Each Opportunity represents a single unit sale or lost sale event.
 
-- 15 Closed Won — sales completed between 19 Feb and 22 Feb 2026
+- 15 Closed Won: a sample of the 20 units sold in the pilot, with close dates of 19 to 23 February 2026
 - 5 Closed Lost — buyers who were active in pipeline when stock reached zero on 19 March 2026
 
 Fields:
@@ -112,16 +112,16 @@ Categories:
 ```
 GlanAir Home Solutions (Account)
     │
-    ├── Contact: Aoife Murphy
+    ├── Contact: Buyer A
     │     ├── Opportunity: Closed Won — 19/02/2026
     │     ├── Case: Allergens & Dust (pre-sale)
     │     └── Customer Health Record: CH-0004
     │
-    ├── Contact: Darragh_92
+    ├── Contact: Buyer B
     │     ├── Opportunity: Closed Won — 20/02/2026
     │     └── Case: Evening Collection (pre-sale)
     │
-    ├── Contact: Buyer16
+    ├── Contact: Buyer C
     │     ├── Opportunity: Closed Lost — 19/03/2026 (no stock)
     │     └── Case: Stock Check (post sell-out)
     │
